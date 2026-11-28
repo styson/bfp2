@@ -225,6 +225,7 @@ export const parts: Part[] = [
         image2: dw9b,
         price: 7,
         paypalKey: 'VD6GUJSBF386W',
+        active: false,
       },
     ],
   },
@@ -391,6 +392,7 @@ export const parts: Part[] = [
     paypalKey: '4VBKTADMZLFKN',
     type: 'hasl',
     image: voss1,
+    active: false,
   },
   {
     name: 'Vossenack 2',
@@ -398,6 +400,7 @@ export const parts: Part[] = [
     paypalKey: 'KXYLQDKFFFWAA',
     type: 'hasl',
     image: voss2,
+    active: false,
   },
   {
     name: 'Onslaught to Orsha',
