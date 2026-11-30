@@ -176,6 +176,7 @@ function HaslCard({ part, onImageClick }: { part: Part; onImageClick: (src: stri
   const { addItem } = useCartStore();
   const [added, setAdded] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const soldOut = part.active === false;
   if (!part.price) return null;
 
   const handleAdd = () => {
@@ -204,16 +205,20 @@ function HaslCard({ part, onImageClick }: { part: Part; onImageClick: (src: stri
       )}
       <div className='p-3 flex flex-col gap-2 flex-1 justify-between'>
         <p className='text-[#f0b429] uppercase text-sm font-bold leading-tight'>{part.name}</p>
-        <div className='flex items-center justify-between gap-2'>
-          <span className='text-(--c-text) font-black text-base font-sans'>{formatPrice(part.price)}</span>
-          <button
-            onClick={handleAdd}
-            className={`p-2 transition-[background-color] duration-200 ${added ? 'bg-green-500 text-white' : 'bg-[#f0b429] text-[#1a1b2a] hover:bg-[#f0b429]/80'}`}
-            aria-label={`Add ${part.name} to cart`}
-          >
-            {added ? <Check fontSize='small' /> : <ShoppingCart fontSize='small' />}
-          </button>
-        </div>
+        {soldOut ? (
+          <span className='text-xs font-bold uppercase tracking-wider text-(--c-text)/30 font-sans'>Sold Out</span>
+        ) : (
+          <div className='flex items-center justify-between gap-2'>
+            <span className='text-(--c-text) font-black text-base font-sans'>{formatPrice(part.price)}</span>
+            <button
+              onClick={handleAdd}
+              className={`p-2 transition-[background-color] duration-200 ${added ? 'bg-green-500 text-white' : 'bg-[#f0b429] text-[#1a1b2a] hover:bg-[#f0b429]/80'}`}
+              aria-label={`Add ${part.name} to cart`}
+            >
+              {added ? <Check fontSize='small' /> : <ShoppingCart fontSize='small' />}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
